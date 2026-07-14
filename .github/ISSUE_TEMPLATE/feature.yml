@@ -1,0 +1,53 @@
+name: 功能开发
+description: 一个可独立开发、测试和合并的小功能
+title: "[Feature] "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: 目标
+      description: 说明该功能解决什么问题。
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: 范围
+      placeholder: |
+        包含：
+        -
+        不包含：
+        -
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收标准
+      placeholder: |
+        - [ ]
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: 测试要求
+      placeholder: |
+        - 单元测试：
+        - 集成测试：
+        - 手工验证：
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: 数据、坐标系与规则
+      placeholder: |
+        数据来源：
+        坐标系：
+        规则来源与版本：
+        缺失数据处理：

@@ -1,0 +1,70 @@
+{
+  "city": "北京市",
+  "route_name": "示例公交1路",
+  "direction": "示例总站 → 示例东站",
+  "coordinate_system": "WGS84",
+  "source": "sample_data",
+  "source_time": "2026-07-13",
+  "metadata": {
+    "purpose": "MVP功能验证",
+    "note": "坐标和站名均为演示用途"
+  },
+  "stops": [
+    {
+      "stop_id": "S01",
+      "name": "示例总站",
+      "sequence": 1,
+      "longitude": 116.35,
+      "latitude": 39.9
+    },
+    {
+      "stop_id": "S02",
+      "name": "西城路口",
+      "sequence": 2,
+      "longitude": 116.356,
+      "latitude": 39.902
+    },
+    {
+      "stop_id": "S03",
+      "name": "文化中心",
+      "sequence": 3,
+      "longitude": 116.358,
+      "latitude": 39.9025
+    },
+    {
+      "stop_id": "S04",
+      "name": "人民公园",
+      "sequence": 4,
+      "longitude": 116.368,
+      "latitude": 39.905
+    },
+    {
+      "stop_id": "S05",
+      "name": "科技园西门",
+      "sequence": 5,
+      "longitude": 116.3865,
+      "latitude": 39.909
+    },
+    {
+      "stop_id": "S06",
+      "name": "科技园东门",
+      "sequence": 6,
+      "longitude": 116.393,
+      "latitude": 39.911
+    },
+    {
+      "stop_id": "S07",
+      "name": "东城医院",
+      "sequence": 7,
+      "longitude": 116.401,
+      "latitude": 39.916
+    },
+    {
+      "stop_id": "S08",
+      "name": "示例东站",
+      "sequence": 8,
+      "longitude": 116.409,
+      "latitude": 39.92
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+version: "0.1.0-mvp"
+
+description: >
+  首版演示规则。阈值仅用于验证规则引擎和软件流程，
+  正式项目必须根据线路类型、城市标准和专家审查进行版本化配置。
+
+thresholds:
+  stop_spacing_min_m: 300
+  stop_spacing_max_m: 1200
+  nonlinear_coefficient_warn: 1.40
+  nonlinear_coefficient_poor: 1.70
+  minimum_direct_distance_m: 100
+
+scoring:
+  short_spacing_deduction: 4
+  short_spacing_max_deduction: 20
+  long_spacing_deduction: 6
+  long_spacing_max_deduction: 30
+  nonlinear_warn_deduction: 10
+  nonlinear_poor_deduction: 20
+
+grades:
+  - minimum_score: 90
+    grade: A
+  - minimum_score: 80
+    grade: B
+  - minimum_score: 70
+    grade: C
+  - minimum_score: 60
+    grade: D
+  - minimum_score: 0
+    grade: E
