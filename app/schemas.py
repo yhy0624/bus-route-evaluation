@@ -32,10 +32,50 @@ class RouteInput(BaseModel):
     metadata: dict[str, Any] = Field(default_factory=dict)
 
     @model_validator(mode="after")
-    def validate_stop_sequence(self) -> "RouteInput":
-        sequences = [s.sequence for s in self.stops if s.sequence is not None]
+    def validate_stops(self) -> "RouteInput":
+        seen_sequences: dict[int, Stop] = {}
+        sequences: list[int] = []
+
+        for stop in self.stops:
+            if stop.sequence is None:
+                continue
+            if stop.sequence in seen_sequences:
+                previous = seen_sequences[stop.sequence]
+                raise ValueError(
+                    "重复 sequence：站点"
+                    f"“{previous.name}”(sequence={previous.sequence})与"
+                    f"“{stop.name}”(sequence={stop.sequence})使用了相同的 sequence"
+                )
+            seen_sequences[stop.sequence] = stop
+            sequences.append(stop.sequence)
+
         if sequences and sequences != sorted(sequences):
             raise ValueError("站点 sequence 必须按升序排列")
+
+        seen_stop_ids: dict[str, Stop] = {}
+        for stop in self.stops:
+            if not stop.stop_id:
+                continue
+            if stop.stop_id in seen_stop_ids:
+                previous = seen_stop_ids[stop.stop_id]
+                raise ValueError(
+                    "重复 stop_id：站点"
+                    f"“{previous.name}”(sequence={previous.sequence})与"
+                    f"“{stop.name}”(sequence={stop.sequence})使用了相同的 stop_id"
+                )
+            seen_stop_ids[stop.stop_id] = stop
+
+        for previous, current in zip(self.stops, self.stops[1:]):
+            if (
+                previous.longitude == current.longitude
+                and previous.latitude == current.latitude
+            ):
+                raise ValueError(
+                    "连续站点坐标重复：站点"
+                    f"“{previous.name}”(sequence={previous.sequence})与"
+                    f"“{current.name}”(sequence={current.sequence})使用了完全相同的经纬度"
+                )
+
         return self
 
 
